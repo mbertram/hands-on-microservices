@@ -3,6 +3,7 @@ package com.bookshop.order.client;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.client.RestClient;
 
 @Component
@@ -34,13 +35,13 @@ public class BookClient {
     // Section 2 - Exercise: Inter-Service Communication
     // ============================================================
 
-    // TODO 3: Create a method to get a book by ISBN from catalog-service
-    //   Method signature: public BookResponse getBookByIsbn(String isbn)
-    //   Use restClient.get()
-    //       .uri("/api/books/{isbn}", isbn)
-    //       .retrieve()
-    //       .body(BookResponse.class)
-    //   Just return the result — don't catch exceptions here.
+    public BookResponse getBookByIsbn(String isbn) {
+        return restClient.get()
+                .uri("/api/books/{isbn}", isbn)
+                .retrieve()
+                .body(BookResponse.class);
+    }
+
     //
     // ============================================================
     // Section 5 - Exercise: Resilience Patterns
